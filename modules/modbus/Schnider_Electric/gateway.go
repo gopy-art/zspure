@@ -18,5 +18,8 @@ func findIndices(slice []string, s string) []string {
 			indices = append(indices, substr)
 		}
 	}
+	if len(indices) == 0 {
+		indices = append(indices, s)
+	}
 	return indices
 }
