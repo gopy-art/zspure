@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"net"
-	"os"
 	"slices"
 	"sync"
 	"time"
@@ -187,6 +186,4 @@ func (s *ScanLogic) processDevice(device model.ModuleMethods, banner map[string]
 			result.FingerPrints.Category,
 			result.FingerPrints.Version)
 	}
-
-	os.Exit(0)
 }

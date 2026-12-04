@@ -180,3 +180,16 @@ func NewTLS() []model.ModuleMethods {
 func NewTLSScanner() *TLSScanning {
 	return new(TLSScanning)
 }
+
+func VerifyTLSContents(data []byte) bool {
+	if len(data) < 6 {
+		return false
+	}
+	if data[0] != 0x16 {
+		return false
+	}
+	if data[1] != 0x03 {
+		return false
+	}
+	return true
+}

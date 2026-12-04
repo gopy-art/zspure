@@ -1,21 +1,29 @@
 package tls
 
 import (
+	"crypto/sha256"
+	"crypto/tls"
+	"encoding/hex"
 	"fmt"
 	"net"
+	"time"
 	"zspure/modules/model"
 )
 
 type TLSScanning struct {
-	IP     net.IP `json:"ip,omitempty"`
-	Port   int    `json:"port,omitempty"`
+	IP     net.IP    `json:"ip,omitempty"`
+	Port   int       `json:"port,omitempty"`
 	Status string    `json:"status,omitempty"`
-	Banner string `json:"banner,omitempty"`
-	Sha256 string `json:"sha_256,omitempty"`
+	Banner tlsBanner `json:"banner,omitempty"`
 
 	Description     string `json:"description,omitempty"`
 	DetectionPacket []byte `json:"detection_packet,omitempty"`
 	BannerPacket    []byte `json:"banner_packet,omitempty"`
+}
+
+type tlsBanner struct {
+	HandshakeLog map[string]interface{} `json:"handshake_log"`
+	Sha256       string                 `json:"sha256"`
 }
 
 func (t *TLSScanning) PrintInfo() {
@@ -23,12 +31,79 @@ func (t *TLSScanning) PrintInfo() {
 }
 
 func (t *TLSScanning) SetDescription() {
-	t.Description = "TLS (Transport Layer Security) is a cryptographic protocol designed to provide secure communication over a computer network."
+	t.Description = "TLS (Transport Layer Security) is a cryptographic protocol designed to provide communications security over a computer network."
 }
 
-func (t *TLSScanning) SetAddress(ip net.IP, port int)                {}
-func (t *TLSScanning) SetDetectionPacket(packet []byte)              {}
-func (t *TLSScanning) SetBannerPacket(packet []byte)                 {}
-func (t *TLSScanning) ServiceDetection(conn *net.Conn) (bool, error) { return false, nil }
-func (t *TLSScanning) BannerGathering(conn *net.Conn) (bool, error)  { return false, nil }
-func (t *TLSScanning) PrintResult() model.ScanStructure              { return model.ScanStructure{} }
+func (t *TLSScanning) SetAddress(ip net.IP, port int) {
+	t.IP = ip
+	t.Port = port
+}
+
+func (t *TLSScanning) SetDetectionPacket(packet []byte) {
+	if len(packet) == 0 {
+		t.DetectionPacket = nil
+	} else {
+		t.DetectionPacket = packet
+	}
+}
+
+func (t *TLSScanning) SetBannerPacket(packet []byte) {
+	if len(packet) == 0 {
+		t.BannerPacket = []byte("\r\n")
+	} else {
+		t.BannerPacket = packet
+	}
+}
+
+func (t *TLSScanning) ServiceDetection(conn *net.Conn) (bool, error) {
+	t.Status = "failed"
+	(*conn).SetDeadline(time.Now().Add(5 * time.Second))
+	config := &tls.Config{
+		InsecureSkipVerify: true,
+		ServerName:         t.IP.String(),
+	}
+	tlsConn := tls.Client(*conn, config)
+	if err := tlsConn.Handshake(); err != nil {
+		return false, fmt.Errorf("TLS handshake error: %v", err)
+	}
+	defer tlsConn.Close()
+	state := tlsConn.ConnectionState()
+	if len(state.PeerCertificates) == 0 {
+		return false, fmt.Errorf("no peer certificate received")
+	}
+
+	cert := state.PeerCertificates[0]
+	t.Banner.HandshakeLog = make(map[string]interface{})
+	t.Banner.HandshakeLog["server_certificates"] = map[string]interface{}{
+		"certificate": map[string]interface{}{
+			"parsed": map[string]interface{}{
+				"issuer_dn":  cert.Subject.String(),
+				"subject_dn": cert.Issuer.String(),
+			},
+		},
+	}
+	hash := sha256.Sum256(cert.Raw)
+	t.Banner.Sha256 = hex.EncodeToString(hash[:])
+	t.Status = "success"
+	return true, nil
+}
+
+func (t *TLSScanning) BannerGathering(conn *net.Conn) (bool, error) {
+	/*
+		The TLS protocol has no separate banner phase; the certificate is already obtained during the handshake in ServiceDetection.
+	*/
+	return true, nil
+}
+
+func (t *TLSScanning) PrintResult() model.ScanStructure {
+	return model.ScanStructure{
+		IP: t.IP,
+		Data: model.ScanDataStructure{
+			Status:    t.Status,
+			Protocol:  "tls",
+			Port:      t.Port,
+			Result:    t.Banner,
+			Timestamp: time.Now().UTC().Format(time.RFC3339),
+		},
+	}
+}
