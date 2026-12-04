@@ -116,6 +116,8 @@ func NewScanner(protocol string) (model.Scan, error) {
 		return pop3.NewPOP3Scanner(), nil
 	case "smtp":
 		return smtp.NewSMTPScanner(), nil
+	case "fox":
+		return fox.NewFoxScanner(), nil
 	default:
 		return nil, fmt.Errorf("protocol not supported")
 	}
