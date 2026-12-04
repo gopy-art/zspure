@@ -46,3 +46,65 @@ func NewMODBUS() []model.ModuleMethods {
 func NewMODBUSScanner() *ModbusScanning {
 	return new(ModbusScanning)
 }
+
+func VerifyMODBUSContents(data []byte) bool {
+	if len(data) < 14 {
+		return false
+	}
+	// Protocol ID must be 0 (Modbus TCP)
+	if data[2] != 0x00 || data[3] != 0x00 {
+		return false
+	}
+	// Function Code 0x2B, MEI Type 0x0E
+	if data[7] != 0x2B || data[8] != 0x0E {
+		return false
+	}
+	// Object count must be present
+	if data[13] == 0x00 {
+		return false
+	}
+	return true
+}
+
+// parseMEIResponse extracts conformity_level, more_follows, next_object_id,
+// object_count and the three mandatory objects (vendor, product_code, revision).
+func parseMEIResponse(data []byte) map[string]interface{} {
+	// MBAP header = 7 bytes, then PDU: FC(1) MEI(1) ReadCode(1) Conformity(1)
+	// MoreFollows(1) NextObjID(1) ObjCount(1) then objects
+	if len(data) < 14 {
+		return nil
+	}
+
+	conformityLevel := data[10]
+	moreFollows := data[11] != 0x00
+	nextObjectID := data[12]
+	objectCount := int(data[13])
+
+	objects := map[string]string{}
+	offset := 14
+	for i := 0; i < objectCount && offset+2 <= len(data); i++ {
+		objID := data[offset]
+		objLen := int(data[offset+1])
+		if offset+2+objLen > len(data) {
+			break
+		}
+		value := string(data[offset+2 : offset+2+objLen])
+		switch objID {
+		case 0x00:
+			objects["vendor"] = value
+		case 0x01:
+			objects["product_code"] = value
+		case 0x02:
+			objects["revision"] = value
+		}
+		offset += 2 + objLen
+	}
+
+	return map[string]interface{}{
+		"conformity_level": conformityLevel,
+		"more_follows":     moreFollows,
+		"next_object_id":   nextObjectID,
+		"object_count":     objectCount,
+		"objects":          objects,
+	}
+}
