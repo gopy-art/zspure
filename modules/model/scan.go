@@ -2,12 +2,13 @@ package model
 
 import (
 	"net"
+	"time"
 )
 
 type Scan interface {
 	PrintInfo()
 	SetDescription()
-	SetAddress(ip net.IP, port int)
+	SetAddress(ip net.IP, port int, timeout time.Duration)
 	SetDetectionPacket(packet []byte)
 	SetBannerPacket(packet []byte)
 	ServiceDetection(conn *net.Conn) (bool, error)
