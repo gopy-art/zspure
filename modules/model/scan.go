@@ -17,6 +17,7 @@ type Scan interface {
 
 type ScanStructure struct {
 	IP           net.IP            `json:"ip,omitempty"`
+	GeoInfo      GeoLocationInfo   `json:"geoinfo,omitempty"`
 	Data         ScanDataStructure `json:"data,omitempty"`
 	FingerPrints ModuleStructure   `json:"fingerprints,omitempty"`
 }
@@ -27,4 +28,12 @@ type ScanDataStructure struct {
 	Port      int    `json:"port,omitempty"`
 	Result    any    `json:"result,omitempty"`
 	Timestamp string `json:"timestamp,omitempty"`
+}
+
+type GeoLocationInfo struct {
+	Latitude  float64 `json:"latitude"`
+	Longitude float64 `json:"longitude"`
+	Country   string  `json:"country"`
+	IsoCode   string  `json:"iso_code"`
+	City      string  `json:"city"`
 }
