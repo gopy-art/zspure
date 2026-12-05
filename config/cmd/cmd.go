@@ -80,12 +80,12 @@ zspure elastic --config config.yml --tag "TEST" --clear "value if match" --key "
 		},
 	}
 
-	pattern.PersistentFlags().StringVar(&config.ORDER, "order", "desc", "set the order for getting the data. (desc, asc)")
-	pattern.PersistentFlags().StringVar(&config.CLEAR, "clear", "", "set the 'word' for clear in elastic.")
-	pattern.PersistentFlags().StringVar(&config.TAG, "tag", "", "set the 'word' for tag in elastic to gather.")
-	pattern.PersistentFlags().StringVar(&config.KEY, "key", "", "set the 'word' for key in elastic to clear.")
-	pattern.PersistentFlags().IntVarP(&config.BatchSize, "batch", "b", 500, "set the batch size for the query.")
-	pattern.PersistentFlags().BoolVar(&config.FIND_CVE, "cve", false, "enable this flag to get CVE for the specific device and version")
+	pattern.Flags().StringVar(&config.ORDER, "order", "desc", "set the order for getting the data. (desc, asc)")
+	pattern.Flags().StringVar(&config.CLEAR, "clear", "", "set the 'word' for clear in elastic.")
+	pattern.Flags().StringVar(&config.TAG, "tag", "", "set the 'word' for tag in elastic to gather.")
+	pattern.Flags().StringVar(&config.KEY, "key", "", "set the 'word' for key in elastic to clear.")
+	pattern.Flags().IntVarP(&config.BatchSize, "batch", "b", 500, "set the batch size for the query.")
+	pattern.Flags().BoolVar(&config.FIND_CVE, "cve", false, "enable this flag to get CVE for the specific device and version")
 
 	customHelpTemplate := `{{.Long}}
 
@@ -116,9 +116,9 @@ Then will detect the response of HTTP/HTTPS services to see which device or serv
 		},
 	}
 
-	pattern.PersistentFlags().StringVar(&config.URL, "url", "", "set the URL of the panel for detecting.")
-	pattern.PersistentFlags().BoolVar(&config.FIND_CVE, "cve", false, "enable this flag to get CVE for the specific device and version")
-	pattern.PersistentFlags().IntVarP(&config.TIMEOUT, "timeout", "t", 3, "set the timeout for connection. (seconds)")
+	pattern.Flags().StringVar(&config.URL, "url", "", "set the URL of the panel for detecting.")
+	pattern.Flags().BoolVar(&config.FIND_CVE, "cve", false, "enable this flag to get CVE for the specific device and version")
+	pattern.Flags().IntVarP(&config.TIMEOUT, "timeout", "t", 3, "set the timeout for connection. (seconds)")
 
 	customHelpTemplate := `{{.Long}}
 
@@ -146,10 +146,10 @@ It will work with *.html files and the Zgrab/Zgrab2 (*.json) output files! `,
 		},
 	}
 
-	pattern.PersistentFlags().StringVar(&config.INPUTFILE, "file", "", "set the input file path to detect the device.")
-	pattern.PersistentFlags().BoolVar(&config.ZGRAB_INPUT, "zgrab-input", false, "enable this flag if the file or stdin is zgrab output")
-	pattern.PersistentFlags().BoolVar(&config.STDIN_INPUT, "stdin", false, "enable this flag when you want to pass the file content in stdin pipeline")
-	pattern.PersistentFlags().BoolVar(&config.FIND_CVE, "cve", false, "enable this flag to get CVE for the specific device and version")
+	pattern.Flags().StringVar(&config.INPUTFILE, "file", "", "set the input file path to detect the device.")
+	pattern.Flags().BoolVar(&config.ZGRAB_INPUT, "zgrab-input", false, "enable this flag if the file or stdin is zgrab output")
+	pattern.Flags().BoolVar(&config.STDIN_INPUT, "stdin", false, "enable this flag when you want to pass the file content in stdin pipeline")
+	pattern.Flags().BoolVar(&config.FIND_CVE, "cve", false, "enable this flag to get CVE for the specific device and version")
 
 	customHelpTemplate := `{{.Long}}
 
@@ -177,10 +177,12 @@ It just detects the protocols that tools support! (for see the protocols use the
 		},
 	}
 
-	pattern.PersistentFlags().BoolVar(&config.FIND_CVE, "cve", false, "enable this flag to get CVE for the specific device and version")
-	pattern.PersistentFlags().StringVar(&config.TARGETS, "target", "", "set the target ip/cidr. (example : 192.168.10.12/192.168.10.0/24)")
-	pattern.PersistentFlags().IntVar(&config.PORT, "port", 0, "set the port number for bannering.")
-	pattern.PersistentFlags().IntVarP(&config.TIMEOUT, "timeout", "t", 3, "set the timeout for connection. (seconds)")
+	pattern.Flags().BoolVar(&config.FIND_CVE, "cve", false, "enable this flag to get CVE for the specific device and version")
+	pattern.Flags().StringVar(&config.TARGETS, "target", "", "set the target ip/cidr. (example : 192.168.10.12/192.168.10.0/24)")
+	pattern.Flags().IntVar(&config.PORT, "port", 0, "set the port number for bannering.")
+	pattern.Flags().IntVarP(&config.TIMEOUT, "timeout", "t", 3, "set the timeout for connection. (seconds)")
+	pattern.Flags().BoolVar(&config.MMDB_OUTPUT, "mmdb", false, "enable this flag for get the geo location metrics for your target.")
+	pattern.Flags().StringVar(&config.MMDB_PATH, "mmdb-path", "", "set the city.mmdb file path.")
 
 	customHelpTemplate := `{{.Long}}
 
@@ -207,8 +209,8 @@ func createPrintInfoCommand() *cobra.Command {
 		},
 	}
 
-	pattern.PersistentFlags().BoolVar(&config.PROTOCOL_INFO, "protocols", false, "protocols information")
-	pattern.PersistentFlags().BoolVar(&config.DEVICE_INFO, "devices", false, "devices/services information")
+	pattern.Flags().BoolVar(&config.PROTOCOL_INFO, "protocols", false, "protocols information")
+	pattern.Flags().BoolVar(&config.DEVICE_INFO, "devices", false, "devices/services information")
 
 	customHelpTemplate := `{{.Long}}
 

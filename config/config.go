@@ -19,6 +19,7 @@ var (
 	INPUTFILE      string = ""
 	URL            string = ""
 	OUTPUT_STORAGE string = ""
+	MMDB_PATH      string = ""
 	TARGETS        string
 	PROTOCOL_INFO  bool
 	DEVICE_INFO    bool
@@ -26,6 +27,7 @@ var (
 	STDIN_INPUT    bool
 	ZGRAB_INPUT    bool
 	JSON_OUTPUT    bool
+	MMDB_OUTPUT    bool
 	Vtoggle        bool
 	BatchSize      int
 	PORT           int
