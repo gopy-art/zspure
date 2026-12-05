@@ -5,6 +5,7 @@ TODO*
 *.png
 *.jpg
 *.jpeg
+*.mmdb
 !info-*.json
 !info-*.png
 !info-*.jpg
