@@ -64,6 +64,11 @@ func ValidateFlags() error {
 			return fmt.Errorf("in 'execute' mode, config file path should not be empty")
 		}
 	case "banner":
+		if config.MMDB_OUTPUT {
+			if config.MMDB_PATH == "" {
+				return fmt.Errorf("in 'banner' mode, by enabling '-mmdb' flag the mmdb file path should not be empty")
+			}
+		}
 		if config.TARGETS == "" {
 			return fmt.Errorf("--target is undefined")
 		}

@@ -12,11 +12,11 @@ type mmdbHnadler string
 var MMDB mmdbHnadler
 
 func (m *mmdbHnadler) SetFilePath(path string) { *m = mmdbHnadler(path) }
-func (m *mmdbHnadler) MmdbFiles() (*geoip2.Reader, error) { // Read the file
+func (m *mmdbHnadler) MmdbFile() (*geoip2.Reader, error) { // Read the file
 	return geoip2.Open(string(*m))
 }
 
-// get the geo locations
+// get the geo locations [ lat, lon ]
 func (m *mmdbHnadler) GetGeoPointResult(ipnet string, mmdbC *geoip2.Reader) []float64 {
 	var loc []float64 = make([]float64, 2)
 	if !strings.Contains(ipnet, "/") {
