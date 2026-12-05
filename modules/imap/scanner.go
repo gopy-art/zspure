@@ -16,9 +16,10 @@ type ImapScanning struct {
 	Status string     `json:"status,omitempty"`
 	Banner imapBanner `json:"banner,omitempty"`
 
-	Description     string `json:"description,omitempty"`
-	DetectionPacket []byte `json:"detection_packet,omitempty"`
-	BannerPacket    []byte `json:"banner_packet,omitempty"`
+	Timeout         time.Duration `json:"timeout,omitempty"`
+	Description     string        `json:"description,omitempty"`
+	DetectionPacket []byte        `json:"detection_packet,omitempty"`
+	BannerPacket    []byte        `json:"banner_packet,omitempty"`
 }
 
 type imapBanner struct {
@@ -34,9 +35,10 @@ func (i *ImapScanning) SetDescription() {
 	i.Description = "IMAP (Internet Message Access Protocol) is an email protocol that allows you to access and manage emails stored on a mail server from multiple devices."
 }
 
-func (i *ImapScanning) SetAddress(ip net.IP, port int) {
+func (i *ImapScanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	i.IP = ip
 	i.Port = port
+	i.Timeout = timeout
 }
 
 func (i *ImapScanning) SetDetectionPacket(packet []byte) {
@@ -56,6 +58,7 @@ func (i *ImapScanning) SetBannerPacket(packet []byte) {
 }
 
 func (i *ImapScanning) ServiceDetection(conn *net.Conn) (bool, error) {
+	(*conn).SetDeadline(time.Now().Add(i.Timeout))
 	if _, err := (*conn).Write(i.DetectionPacket); err != nil {
 		return false, fmt.Errorf("Write error: %v", err)
 	}

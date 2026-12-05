@@ -18,9 +18,10 @@ type FoxScanning struct {
 	Status string    `json:"status,omitempty"`
 	Banner FoxBanner `json:"banner,omitempty"`
 
-	Description     string `json:"description,omitempty"`
-	DetectionPacket []byte `json:"detection_packet,omitempty"`
-	BannerPacket    []byte `json:"banner_packet,omitempty"`
+	Timeout         time.Duration `json:"timeout,omitempty"`
+	Description     string        `json:"description,omitempty"`
+	DetectionPacket []byte        `json:"detection_packet,omitempty"`
+	BannerPacket    []byte        `json:"banner_packet,omitempty"`
 }
 
 type FoxBanner struct {
@@ -54,9 +55,10 @@ func (i *FoxScanning) SetDescription() {
 	i.Description = "The Fox protocol (Flexible Object eXchange) is a proprietary communication protocol created by Tridium for the Niagara Framework, used in building automation and smart buildings for station-to-station and Workbench-to-station communication"
 }
 
-func (i *FoxScanning) SetAddress(ip net.IP, port int) {
+func (i *FoxScanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	i.IP = ip
 	i.Port = port
+	i.Timeout = timeout
 }
 
 func (i *FoxScanning) SetDetectionPacket(packet []byte) {
@@ -95,6 +97,7 @@ func (i *FoxScanning) SetBannerPacket(packet []byte) {
 }
 
 func (i *FoxScanning) ServiceDetection(conn *net.Conn) (bool, error) {
+	(*conn).SetDeadline(time.Now().Add(i.Timeout))
 	if _, err := (*conn).Write(i.DetectionPacket); err != nil {
 		return false, fmt.Errorf("Write error: %v", err)
 	}

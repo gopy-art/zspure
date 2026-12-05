@@ -16,9 +16,10 @@ type SmtpScanning struct {
 	Status string     `json:"status,omitempty"`
 	Banner smtpBanner `json:"banner,omitempty"`
 
-	Description     string `json:"description,omitempty"`
-	DetectionPacket []byte `json:"detection_packet,omitempty"`
-	BannerPacket    []byte `json:"banner_packet,omitempty"`
+	Timeout         time.Duration `json:"timeout,omitempty"`
+	Description     string        `json:"description,omitempty"`
+	DetectionPacket []byte        `json:"detection_packet,omitempty"`
+	BannerPacket    []byte        `json:"banner_packet,omitempty"`
 }
 
 type smtpBanner struct {
@@ -34,9 +35,10 @@ func (s *SmtpScanning) SetDescription() {
 	s.Description = "SMTP (Simple Mail Transfer Protocol) is the protocol used for sending emails from a client to a server, and between mail servers."
 }
 
-func (s *SmtpScanning) SetAddress(ip net.IP, port int) {
+func (s *SmtpScanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	s.IP = ip
 	s.Port = port
+	s.Timeout = timeout
 }
 
 func (s *SmtpScanning) SetDetectionPacket(packet []byte) {
@@ -56,6 +58,7 @@ func (s *SmtpScanning) SetBannerPacket(packet []byte) {
 }
 
 func (s *SmtpScanning) ServiceDetection(conn *net.Conn) (bool, error) {
+	(*conn).SetDeadline(time.Now().Add(s.Timeout))
 	if _, err := (*conn).Write(s.DetectionPacket); err != nil {
 		return false, fmt.Errorf("Write error: %v", err)
 	}

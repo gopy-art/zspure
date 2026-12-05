@@ -103,7 +103,7 @@ func (s *ScanLogic) targetHandler() {
 				continue
 			}
 
-			protocol.SetAddress(net.ParseIP(target.Targets), target.Port)
+			protocol.SetAddress(net.ParseIP(target.Targets), target.Port, s.Timeout)
 			protocol.SetDetectionPacket(nil)
 			protocol.SetBannerPacket(nil)
 

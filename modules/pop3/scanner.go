@@ -16,9 +16,10 @@ type Pop3Scanning struct {
 	Status string     `json:"status,omitempty"`
 	Banner pop3Banner `json:"banner,omitempty"`
 
-	Description     string `json:"description,omitempty"`
-	DetectionPacket []byte `json:"detection_packet,omitempty"`
-	BannerPacket    []byte `json:"banner_packet,omitempty"`
+	Timeout         time.Duration `json:"timeout,omitempty"`
+	Description     string        `json:"description,omitempty"`
+	DetectionPacket []byte        `json:"detection_packet,omitempty"`
+	BannerPacket    []byte        `json:"banner_packet,omitempty"`
 }
 
 type pop3Banner struct {
@@ -34,9 +35,10 @@ func (p *Pop3Scanning) SetDescription() {
 	p.Description = "POP3 (Post Office Protocol version 3) is an email protocol that downloads emails from a mail server to your local device and typically deletes them from the server."
 }
 
-func (p *Pop3Scanning) SetAddress(ip net.IP, port int) {
+func (p *Pop3Scanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	p.IP = ip
 	p.Port = port
+	p.Timeout = timeout
 }
 
 func (p *Pop3Scanning) SetDetectionPacket(packet []byte) {
@@ -56,6 +58,7 @@ func (p *Pop3Scanning) SetBannerPacket(packet []byte) {
 }
 
 func (p *Pop3Scanning) ServiceDetection(conn *net.Conn) (bool, error) {
+	(*conn).SetDeadline(time.Now().Add(p.Timeout))
 	if _, err := (*conn).Write(p.DetectionPacket); err != nil {
 		return false, fmt.Errorf("Write error: %v", err)
 	}

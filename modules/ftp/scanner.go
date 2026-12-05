@@ -17,9 +17,10 @@ type FtpScanning struct {
 	Status string    `json:"status,omitempty"`
 	Banner ftpBanner `json:"banner,omitempty"`
 
-	Description     string `json:"description,omitempty"`
-	DetectionPacket []byte `json:"detection_packet,omitempty"`
-	BannerPacket    []byte `json:"banner_packet,omitempty"`
+	Timeout         time.Duration `json:"timeout,omitempty"`
+	Description     string        `json:"description,omitempty"`
+	DetectionPacket []byte        `json:"detection_packet,omitempty"`
+	BannerPacket    []byte        `json:"banner_packet,omitempty"`
 }
 
 type ftpBanner struct {
@@ -35,9 +36,10 @@ func (f *FtpScanning) SetDescription() {
 	f.Description = "FTP (File Transfer Protocol) is a standard network protocol used to transfer files between a client and a server over TCP/IP."
 }
 
-func (f *FtpScanning) SetAddress(ip net.IP, port int) {
+func (f *FtpScanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	f.IP = ip
 	f.Port = port
+	f.Timeout = timeout
 }
 
 func (f *FtpScanning) SetDetectionPacket(packet []byte) {
@@ -57,6 +59,7 @@ func (f *FtpScanning) SetBannerPacket(packet []byte) {
 }
 
 func (f *FtpScanning) ServiceDetection(conn *net.Conn) (bool, error) {
+	(*conn).SetDeadline(time.Now().Add(f.Timeout))
 	if _, err := (*conn).Write(f.DetectionPacket); err != nil {
 		return false, fmt.Errorf("Write error: %v", err)
 	}

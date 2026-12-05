@@ -21,9 +21,10 @@ type HttpScanning struct {
 	Banner httpBanner `json:"banner,omitempty"`
 	Sha256 string     `json:"sha_256,omitempty"`
 
-	Description     string `json:"description,omitempty"`
-	DetectionPacket []byte `json:"detection_packet,omitempty"`
-	BannerPacket    []byte `json:"banner_packet,omitempty"`
+	Timeout         time.Duration `json:"timeout,omitempty"`
+	Description     string        `json:"description,omitempty"`
+	DetectionPacket []byte        `json:"detection_packet,omitempty"`
+	BannerPacket    []byte        `json:"banner_packet,omitempty"`
 }
 
 type httpBanner struct {
@@ -40,9 +41,10 @@ func (h *HttpScanning) SetDescription() {
 	h.Description = "HTTP (Hypertext Transfer Protocol) is a client-server protocol for transferring hypermedia documents (like HTML) over the internet."
 }
 
-func (h *HttpScanning) SetAddress(ip net.IP, port int) {
+func (h *HttpScanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	h.IP = ip
 	h.Port = port
+	h.Timeout = timeout
 }
 
 func (h *HttpScanning) SetDetectionPacket(packet []byte) {
@@ -63,6 +65,7 @@ func (h *HttpScanning) SetBannerPacket(packet []byte) {
 
 func (h *HttpScanning) ServiceDetection(conn *net.Conn) (bool, error) {
 	h.Status = "failed"
+	(*conn).SetDeadline(time.Now().Add(h.Timeout))
 	if _, err := (*conn).Write(h.DetectionPacket); err != nil {
 		return false, fmt.Errorf("Write error: %v", err)
 	}
@@ -85,7 +88,7 @@ func (h *HttpScanning) ServiceDetection(conn *net.Conn) (bool, error) {
 	// Parse the response packet with "http" package and without any self write validation
 	resp, err := http.ReadResponse(bufio.NewReader(&raw), nil)
 	if err != nil {
-		return false, fmt.Errorf("Parse error: %v", err)		
+		return false, fmt.Errorf("Parse error: %v", err)
 	}
 	defer resp.Body.Close()
 	bodyBytes, _ := io.ReadAll(resp.Body)

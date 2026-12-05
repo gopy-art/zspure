@@ -17,6 +17,7 @@ type PPTPScanning struct {
 	Banner pptpBanner `json:"banner,omitempty"`
 	Sha256 string     `json:"sha_256,omitempty"`
 
+	Timeout time.Duration `json:"timeout,omitempty"`
 	Description     string `json:"description,omitempty"`
 	DetectionPacket []byte `json:"detection_packet,omitempty"`
 	BannerPacket    []byte `json:"banner_packet,omitempty"`
@@ -37,9 +38,10 @@ func (p *PPTPScanning) SetDescription() {
 	p.Description = "PPTP (Point-to-Point Tunneling Protocol) is an obsolete VPN protocol that creates a secure tunnel over IP networks."
 }
 
-func (p *PPTPScanning) SetAddress(ip net.IP, port int) {
+func (p *PPTPScanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	p.IP = ip
 	p.Port = port
+	p.Timeout = timeout
 }
 
 func (p *PPTPScanning) SetDetectionPacket(packet []byte) {
@@ -59,6 +61,7 @@ func (p *PPTPScanning) SetBannerPacket(packet []byte) {
 }
 
 func (p *PPTPScanning) ServiceDetection(conn *net.Conn) (bool, error) {
+	(*conn).SetDeadline(time.Now().Add(p.Timeout))
 	if _, err := (*conn).Write(p.DetectionPacket); err != nil {
 		return false, fmt.Errorf("Write error: %v", err)
 	}

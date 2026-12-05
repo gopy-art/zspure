@@ -16,9 +16,10 @@ type ModbusScanning struct {
 	Status string       `json:"status,omitempty"`
 	Banner modbusBanner `json:"banner,omitempty"`
 
-	Description     string `json:"description,omitempty"`
-	DetectionPacket []byte `json:"detection_packet,omitempty"`
-	BannerPacket    []byte `json:"banner_packet,omitempty"`
+	Timeout         time.Duration `json:"timeout,omitempty"`
+	Description     string        `json:"description,omitempty"`
+	DetectionPacket []byte        `json:"detection_packet,omitempty"`
+	BannerPacket    []byte        `json:"banner_packet,omitempty"`
 }
 
 type modbusBanner struct {
@@ -35,9 +36,10 @@ func (m *ModbusScanning) SetDescription() {
 	m.Description = "Modbus is a serial communication protocol originally developed by Modicon in 1979 for use with programmable logic controllers (PLCs)."
 }
 
-func (m *ModbusScanning) SetAddress(ip net.IP, port int) {
+func (m *ModbusScanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	m.IP = ip
 	m.Port = port
+	m.Timeout = timeout
 }
 
 func (m *ModbusScanning) SetDetectionPacket(packet []byte) {
@@ -58,6 +60,7 @@ func (m *ModbusScanning) SetBannerPacket(packet []byte) {
 }
 
 func (m *ModbusScanning) ServiceDetection(conn *net.Conn) (bool, error) {
+	(*conn).SetDeadline(time.Now().Add(m.Timeout))
 	if _, err := (*conn).Write(m.DetectionPacket); err != nil {
 		return false, fmt.Errorf("write error: %v", err)
 	}

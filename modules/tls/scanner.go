@@ -16,9 +16,10 @@ type TLSScanning struct {
 	Status string    `json:"status,omitempty"`
 	Banner tlsBanner `json:"banner,omitempty"`
 
-	Description     string `json:"description,omitempty"`
-	DetectionPacket []byte `json:"detection_packet,omitempty"`
-	BannerPacket    []byte `json:"banner_packet,omitempty"`
+	Timeout         time.Duration `json:"timeout,omitempty"`
+	Description     string        `json:"description,omitempty"`
+	DetectionPacket []byte        `json:"detection_packet,omitempty"`
+	BannerPacket    []byte        `json:"banner_packet,omitempty"`
 }
 
 type tlsBanner struct {
@@ -34,9 +35,10 @@ func (t *TLSScanning) SetDescription() {
 	t.Description = "TLS (Transport Layer Security) is a cryptographic protocol designed to provide communications security over a computer network."
 }
 
-func (t *TLSScanning) SetAddress(ip net.IP, port int) {
+func (t *TLSScanning) SetAddress(ip net.IP, port int, timeout time.Duration) {
 	t.IP = ip
 	t.Port = port
+	t.Timeout = timeout
 }
 
 func (t *TLSScanning) SetDetectionPacket(packet []byte) {
@@ -57,7 +59,7 @@ func (t *TLSScanning) SetBannerPacket(packet []byte) {
 
 func (t *TLSScanning) ServiceDetection(conn *net.Conn) (bool, error) {
 	t.Status = "failed"
-	(*conn).SetDeadline(time.Now().Add(5 * time.Second))
+	(*conn).SetDeadline(time.Now().Add(t.Timeout))
 	config := &tls.Config{
 		InsecureSkipVerify: true,
 		ServerName:         t.IP.String(),
