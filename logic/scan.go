@@ -11,6 +11,7 @@ import (
 	"zspure/config/cmd"
 	"zspure/modules"
 	"zspure/modules/model"
+	"zspure/utils/geolocation"
 )
 
 type ScanInput struct {
@@ -98,6 +99,7 @@ func (s *ScanLogic) targetHandler() {
 
 			protocol, err := modules.NewScanner(pl)
 			if err != nil {
+				conn.Close()
 				continue
 			}
 
@@ -107,16 +109,19 @@ func (s *ScanLogic) targetHandler() {
 
 			serviceOK, errService := protocol.ServiceDetection(&conn)
 			if !serviceOK || errService != nil {
+				conn.Close()
 				continue
 			}
 
 			bannerOK, errBanner := protocol.BannerGathering(&conn)
 			if !bannerOK || errBanner != nil {
+				conn.Close()
 				continue
 			}
 
 			s.targetFingerprints(protocol)
 			conn.Close()
+			break
 		}
 	}
 }
@@ -167,6 +172,20 @@ func (s *ScanLogic) processDevice(device model.ModuleMethods, banner map[string]
 	}
 
 	result.FingerPrints = device.Result()
+
+	if config.MMDB_OUTPUT {
+		geolocation.MMDB.SetFilePath(config.MMDB_PATH)
+		mmdb , err := geolocation.MMDB.MmdbFile()	
+		if err != nil {
+			return
+		}
+		loc := geolocation.MMDB.GetGeoPointResult(s.Targets, mmdb)
+		result.GeoInfo.Latitude = loc[0]
+		result.GeoInfo.Longitude = loc[1]
+		result.GeoInfo.Country = geolocation.MMDB.GetGeoCountryResult(s.Targets, mmdb)
+		result.GeoInfo.IsoCode = geolocation.MMDB.GetGeoCountryCodeResult(s.Targets, mmdb)
+		result.GeoInfo.City = geolocation.MMDB.GetGeoCityResult(s.Targets, mmdb)
+	}
 
 	if config.JSON_OUTPUT {
 		buf, err := json.Marshal(result)
