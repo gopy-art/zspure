@@ -43,6 +43,7 @@ import (
 	microhard "zspure/modules/tls/Microhard"
 	mitsubishi "zspure/modules/tls/Mitsubishi"
 	motorola "zspure/modules/tls/Motorola"
+	moxaindustrialsecurerouter "zspure/modules/tls/MoxaRouter"
 	netgear "zspure/modules/tls/Netgear"
 	opnsense "zspure/modules/tls/OPNsense"
 	openwrt "zspure/modules/tls/Openwrt"
@@ -174,6 +175,7 @@ func NewTLS() []model.ModuleMethods {
 		&xerox.Xerox{},
 		&hirschmann.Hirschmann{},
 		&m0n0wall.M0n0wallFreeBSD{},
+		&moxaindustrialsecurerouter.MoxaIndustrialSecureRouter{},
 	}
 }
 

@@ -1,0 +1,164 @@
+{
+    "ip": "127.0.0.1",
+    "data": {
+        "tls": {
+            "status": "success",
+            "protocol": "tls",
+            "port": 443,
+            "result": {
+                "handshake_log": {
+                    "server_hello": {
+                        "version": {
+                            "name": "TLSv1.2",
+                            "value": 771
+                        },
+                        "random": "ukEUA0RrtgEal6ukFh68tIPv7v67/570PS/TNOjVQIk=",
+                        "session_id": "KS5rFGTE23JNnGIPSrHGLQao2uZ/y6nAitaBB/mStTE=",
+                        "cipher_suite": {
+                            "hex": "0x009C",
+                            "name": "TLS_RSA_WITH_AES_128_GCM_SHA256",
+                            "value": 156
+                        },
+                        "compression_method": {
+                            "hex": "0x00",
+                            "name": "NULL",
+                            "value": 0
+                        },
+                        "ocsp_stapling": false,
+                        "ticket": false,
+                        "secure_renegotiation": false,
+                        "heartbeat": false,
+                        "extended_master_secret": false,
+                        "extension_identifiers": [
+                            65281
+                        ]
+                    },
+                    "server_certificates": {
+                        "certificate": {
+                            "raw": "MIIC4zCCAkwCCQDMK1gKFnvkeTANBgkqhkiG9w0BAQUFADCBtTELMAkGA1UEBhMCVFcxDzANBgNVBAgTBlRhaXdhbjEPMA0GA1UEBxMGVGFpcGVpMSIwIAYDVQQKExlNb3hhIE5ldHdvcmtpbmcgQ28uLCBMdGQuMRgwFgYDVQQLEw9Nb3hhIE5ldHdvcmtpbmcxIjAgBgNVBAMTGU1veGEgTmV0d29ya2luZyBDby4sIEx0ZC4xIjAgBgkqhkiG9w0BCQEWE3N1cHBvcnRAbW94YW5ldC5jb20wHhcNNzAwMTAxMDAwMTQ2WhcNMzUxMjE2MDAwMTQ2WjCBtTELMAkGA1UEBhMCVFcxDzANBgNVBAgTBlRhaXdhbjEPMA0GA1UEBxMGVGFpcGVpMSIwIAYDVQQKExlNb3hhIE5ldHdvcmtpbmcgQ28uLCBMdGQuMRgwFgYDVQQLEw9Nb3hhIE5ldHdvcmtpbmcxIjAgBgNVBAMTGU1veGEgTmV0d29ya2luZyBDby4sIEx0ZC4xIjAgBgkqhkiG9w0BCQEWE3N1cHBvcnRAbW94YW5ldC5jb20wgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBAOJtAlHrlQQCpmir+6Rx8AOx7Vi8j3bzDXFZp1o2fAXhztCunWzX3H9KR0+dPrcxDO35friAukbKr/TLKHwqHpbf3LPFPPOba51uTqZHeBoUnV06326dv5Zb/9Ja+JRu5qAGEFvZtOYRdq6NwxiFYWHqnyF1eEOwK8+ixN7m1eCXAgMBAAEwDQYJKoZIhvcNAQEFBQADgYEA3kYDXg85ciZ9oqcI1cQKd+zJeMKZ1vu/BiwouNK0fTiGHPzP/qgwzPT7zrOVl/1juzR63aGPTERTElNTLEXuLrOt/KpgiaVS/P83ZI6ELt3SMFZ5eR1f/TmTbwPs614Gq4hZPYlzC9p5pMeaGPAZOcADFUtx5Gia7Qs/N3VV/ec=",
+                            "parsed": {
+                                "version": 1,
+                                "serial_number": "14711949408085992569",
+                                "signature_algorithm": {
+                                    "name": "SHA1-RSA",
+                                    "oid": "1.2.840.113549.1.1.5"
+                                },
+                                "issuer": {
+                                    "common_name": [
+                                        "Moxa Networking Co., Ltd."
+                                    ],
+                                    "country": [
+                                        "TW"
+                                    ],
+                                    "locality": [
+                                        "Taipei"
+                                    ],
+                                    "province": [
+                                        "Taiwan"
+                                    ],
+                                    "organization": [
+                                        "Moxa Networking Co., Ltd."
+                                    ],
+                                    "organizational_unit": [
+                                        "Moxa Networking"
+                                    ],
+                                    "email_address": [
+                                        "support@moxanet.com"
+                                    ]
+                                },
+                                "issuer_dn": "C=TW, ST=Taiwan, L=Taipei, O=Moxa Networking Co.\\, Ltd., OU=Moxa Networking, CN=Moxa Networking Co.\\, Ltd., emailAddress=support@moxanet.com",
+                                "validity": {
+                                    "start": "1970-01-01T00:01:46Z",
+                                    "end": "2035-12-16T00:01:46Z",
+                                    "length": 2081376000
+                                },
+                                "subject": {
+                                    "common_name": [
+                                        "Moxa Networking Co., Ltd."
+                                    ],
+                                    "country": [
+                                        "TW"
+                                    ],
+                                    "locality": [
+                                        "Taipei"
+                                    ],
+                                    "province": [
+                                        "Taiwan"
+                                    ],
+                                    "organization": [
+                                        "Moxa Networking Co., Ltd."
+                                    ],
+                                    "organizational_unit": [
+                                        "Moxa Networking"
+                                    ],
+                                    "email_address": [
+                                        "support@moxanet.com"
+                                    ]
+                                },
+                                "subject_dn": "C=TW, ST=Taiwan, L=Taipei, O=Moxa Networking Co.\\, Ltd., OU=Moxa Networking, CN=Moxa Networking Co.\\, Ltd., emailAddress=support@moxanet.com",
+                                "subject_key_info": {
+                                    "key_algorithm": {
+                                        "name": "RSA"
+                                    },
+                                    "rsa_public_key": {
+                                        "exponent": 65537,
+                                        "modulus": "4m0CUeuVBAKmaKv7pHHwA7HtWLyPdvMNcVmnWjZ8BeHO0K6dbNfcf0pHT50+tzEM7fl+uIC6Rsqv9MsofCoelt/cs8U885trnW5Opkd4GhSdXTrfbp2/llv/0lr4lG7moAYQW9m05hF2ro3DGIVhYeqfIXV4Q7Arz6LE3ubV4Jc=",
+                                        "length": 1024
+                                    },
+                                    "fingerprint_sha256": "2ea2eb474de9f1ad3e2ded7490ad00915de9c33fa38a9e9c042dcc2493ef48e9"
+                                },
+                                "extensions": {},
+                                "signature": {
+                                    "signature_algorithm": {
+                                        "name": "SHA1-RSA",
+                                        "oid": "1.2.840.113549.1.1.5"
+                                    },
+                                    "value": "3kYDXg85ciZ9oqcI1cQKd+zJeMKZ1vu/BiwouNK0fTiGHPzP/qgwzPT7zrOVl/1juzR63aGPTERTElNTLEXuLrOt/KpgiaVS/P83ZI6ELt3SMFZ5eR1f/TmTbwPs614Gq4hZPYlzC9p5pMeaGPAZOcADFUtx5Gia7Qs/N3VV/ec=",
+                                    "valid": true,
+                                    "self_signed": true
+                                },
+                                "fingerprint_md5": "0246ed79a8ea77a83705d0a0b689c987",
+                                "fingerprint_sha1": "3d54f4b695ac5b5c8e4db58d095d00f246043635",
+                                "fingerprint_sha256": "1bfc777db29e48b0d6b3bee64c96a9a1487c708ec393280850f5be648cf60db1",
+                                "tbs_noct_fingerprint": "51ae3b74e71dd016a7f895271ea7b8b8ed3172ad8acede12436c8b751f9ee11c",
+                                "spki_subject_fingerprint": "b5ba2615572c73aa90969bd5ec6bd5aeebb68930fe46a22792098ec551d060e3",
+                                "tbs_fingerprint": "da59167d9204b0cc9c2bcdb0ff471bcfc5416f140842578bc976d083866992cd",
+                                "validation_level": "unknown",
+                                "redacted": false
+                            }
+                        },
+                        "validation": {
+                            "browser_trusted": false,
+                            "browser_error": "x509: certificate is self-signed and not a trusted root"
+                        }
+                    },
+                    "client_key_exchange": {
+                        "rsa_params": {
+                            "length": 128,
+                            "encrypted_pre_master_secret": "zU7mwN5KeZUt3wZIwYTPKmlWHaaKktZgtqm6rz9fgWod7tLK7t91M4iJurOrf7kymDN53oeDWX1nrrt/YZ7uH6uv2JsvI/x1eLAuWdpGG3mZZ8tqsUR0uT4qOAlA62Psx+c/saXPWYmJGSQryB/vSxwD0iUfdSZ2rAuRPdtu3Hc="
+                        }
+                    },
+                    "client_finished": {
+                        "verify_data": "ayHnOU8mE5TPVeJt"
+                    },
+                    "server_finished": {
+                        "verify_data": "APa4bAGCVO/sOyW8"
+                    },
+                    "key_material": {
+                        "master_secret": {
+                            "value": "fLpQQSoHWGF/jR9rl4MvXnzPX1uBnXmWHwT8p6Ihv/+egOzGItZhibM94MtK6WiO",
+                            "length": 48
+                        },
+                        "pre_master_secret": {
+                            "value": "AwOJp/NhWuXMCKmWi8kMEktHT/6dfMCCPnYtK/v08lE7ppVIEIAgwb4VMFs0aZS8",
+                            "length": 48
+                        }
+                    }
+                },
+                "ja3s": "ccd5709d4a9027ec272e98b9924c36f7",
+                "handshake_completed_successfully": true
+            },
+            "timestamp": "2026-12-09T16:41:22Z"
+        }
+    }
+}
