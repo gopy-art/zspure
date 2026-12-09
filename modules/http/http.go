@@ -1,6 +1,7 @@
 package http
 
 import (
+	cbus5500shac "zspure/modules/http/5500SHAC"
 	acealarmmanager "zspure/modules/http/ACE_Alarm_Manager"
 	agranatemweb "zspure/modules/http/Agranat_Emweb"
 	alcatel "zspure/modules/http/Alcatel"
@@ -191,6 +192,7 @@ func NewHTTP() []model.ModuleMethods {
 		&mercury.Mercury{},
 		&h3c.H3C{},
 		&fortinet.FortiSwitch{},
+		&cbus5500shac.CBus5500SHACController{},
 	}
 }
 
