@@ -62,7 +62,22 @@ func (t *TLSScanning) ServiceDetection(conn *net.Conn) (bool, error) {
 	(*conn).SetDeadline(time.Now().Add(t.Timeout))
 	config := &tls.Config{
 		InsecureSkipVerify: true,
-		ServerName:         t.IP.String(),
+		MinVersion:         tls.VersionTLS10,
+		MaxVersion:         tls.VersionTLS13,
+		// Key: explicitly include RSA key exchange and older cipher suites
+		CipherSuites: []uint16{
+			// TLS 1.2 and below commonly used older suites
+			tls.TLS_RSA_WITH_AES_256_GCM_SHA384,
+			tls.TLS_RSA_WITH_AES_128_GCM_SHA256,
+			tls.TLS_RSA_WITH_AES_256_CBC_SHA,
+			tls.TLS_RSA_WITH_AES_128_CBC_SHA,
+			tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
+			tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+			// TLS 1.3
+			tls.TLS_AES_256_GCM_SHA384,
+			tls.TLS_AES_128_GCM_SHA256,
+			tls.TLS_CHACHA20_POLY1305_SHA256,
+		},
 	}
 	tlsConn := tls.Client(*conn, config)
 	if err := tlsConn.Handshake(); err != nil {
