@@ -29,6 +29,7 @@ import (
 	h3c "zspure/modules/http/H3C"
 	honeypot "zspure/modules/http/Honeypot"
 	mercury "zspure/modules/http/Mercury"
+	milesight "zspure/modules/http/Milesight"
 	netcore "zspure/modules/http/Netcore"
 
 	// dell "zspure/modules/http/Dell"
@@ -193,6 +194,7 @@ func NewHTTP() []model.ModuleMethods {
 		&h3c.H3C{},
 		&fortinet.FortiSwitch{},
 		&cbus5500shac.CBus5500SHACController{},
+		&milesight.MilesightNetworkCamera{},
 	}
 }
 
