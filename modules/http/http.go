@@ -31,6 +31,7 @@ import (
 	mercury "zspure/modules/http/Mercury"
 	milesight "zspure/modules/http/Milesight"
 	netcore "zspure/modules/http/Netcore"
+	ruijiereyee "zspure/modules/http/RuijieReyee"
 
 	// dell "zspure/modules/http/Dell"
 	digione "zspure/modules/http/Digi_One"
@@ -195,6 +196,7 @@ func NewHTTP() []model.ModuleMethods {
 		&fortinet.FortiSwitch{},
 		&cbus5500shac.CBus5500SHACController{},
 		&milesight.MilesightNetworkCamera{},
+		&ruijiereyee.RuijieReyee{},
 	}
 }
 
