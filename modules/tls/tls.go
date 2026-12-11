@@ -6,6 +6,7 @@ import (
 	alcatel "zspure/modules/tls/Alcatel"
 	americanmegatrends "zspure/modules/tls/American_Megatrends"
 	appleserver "zspure/modules/tls/Apple_Server"
+	arris "zspure/modules/tls/Arris"
 	aruba "zspure/modules/tls/Aruba"
 	asusdevices "zspure/modules/tls/AsusDevices"
 	asusrouter "zspure/modules/tls/AsusRouter"
@@ -176,6 +177,7 @@ func NewTLS() []model.ModuleMethods {
 		&hirschmann.Hirschmann{},
 		&m0n0wall.M0n0wallFreeBSD{},
 		&moxaindustrialsecurerouter.MoxaIndustrialSecureRouter{},
+		&arris.ArrisRouter{},
 	}
 }
 
